@@ -1,0 +1,78 @@
+<html>
+  <head>
+	<title>Ujiannnnnnnnnnnnnnnnnnnnnnnnnnnn DPKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK</title>
+  </head>
+  
+  <body>
+	<script>
+	
+		let Pembeli = 2;
+		const hargaBuku = 5000;
+		let Hasil_akhir = 0;
+
+		
+		let Diskon_kecil = 0;
+		let Diskon_besar = 0;
+
+		// const pembeli = [];
+
+		for (let i = 1; i <= Pembeli; i++) {
+		
+			let nama = prompt("Masukan nama anda:")
+			let jumlah_buku = parseInt(prompt("Masukkan jumlah buku ke-" + i));
+
+			let hargaAwal = jumlah_buku * hargaBuku;
+			  
+			  
+			  let totalDiskon = 0;
+			  let Diskon_jenis = "";
+
+			  if (jumlah_buku <= 100) {
+				totalDiskon = 0;
+				Diskon_jenis = "diskon Tidak ada ";
+			  } 
+			  else if (jumlah_buku <= 200) {
+				let diskon_1 = 100 * hargaBuku * 0.05;
+				let diskon_2 = (jumlah_buku - 100) * hargaBuku * 0.15;
+				totalDiskon = diskon_1 + diskon_2;
+				Diskon_jenis = "Diskon Kecil";
+				Diskon_kecil++
+			  } 
+			  else {
+				let diskon_1 = 100 * hargaBuku * 0.07;
+				let diskon_2 = 100 * hargaBuku * 0.15;
+				let diskon_3 = (jumlah_buku - 200) * hargaBuku * 0.27;
+				totalDiskon = diskon_1 + diskon_2 + diskon_3;
+				Diskon_jenis = "Diskon Besar";
+				Diskon_besar++
+			  }
+
+			  let totalBayar = hargaAwal - totalDiskon;
+
+			  console.log(`Pembeli ke-${i}`);
+			  console.log("Jumlah Buku       : " + jumlah_buku);
+			  console.log("Total Harga       : Rp" + hargaAwal.toLocaleString());
+			  console.log("Diskon            : Rp" + totalDiskon.toLocaleString());
+			  console.log("Total Pembayaran  : Rp" + totalBayar.toLocaleString());
+			  console.log("Jenis Diskon      : " + Diskon_jenis);
+			  console.log("-------------------------------------");
+
+			  Hasil_akhir += totalBayar
+			}
+
+			let rata = (Hasil_akhir / Pembeli)
+
+			console.log ("++ HASIL AKHIR ++");
+			console.log ("total akhir: " + Hasil_akhir.toLocaleString());
+			console.log ("Rata-ratanya adalah: "+ rata.toLocaleString());
+			console.log ("Diskon kecil (5-15%): " + Diskon_kecil);
+			console.log ("Diskon besar (17-27%): " + Diskon_besar);
+			console.log ("++++++++++++")
+
+	</script>
+
+
+	</script>
+  </body>
+  
+  </html>
