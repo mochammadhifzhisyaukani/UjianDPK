@@ -6,15 +6,18 @@
   <body>
 	<script>
 	
-		let Pembeli = 2;
+		let Pembeli = 5;
 		const hargaBuku = 5000;
-		let Hasil_akhir = 0;
 
-		
-		let Diskon_kecil = 0;
-		let Diskon_besar = 0;
-
+		//array penampung buat yang udah di push
 		const pembelian = [];
+
+		let Diskon_besar = 0;
+		let Diskon_kecil = 0;
+
+		Hasil_akhir = 0;
+
+
 
 		for (let i = 1; i <= Pembeli; i++) {
 		
@@ -49,17 +52,19 @@
 
 			  let totalBayar = hargaAwal - totalDiskon;
 
-			  console.log(`Pembeli ke-${i}`);
-			  console.log("Jumlah Buku       : " + jumlah_buku);
-			  console.log("Total Harga       : Rp" + hargaAwal.toLocaleString());
-			  console.log("Diskon            : Rp" + totalDiskon.toLocaleString());
-			  console.log("Total Pembayaran  : Rp" + totalBayar.toLocaleString());
-			  console.log("Jenis Diskon      : " + Diskon_jenis);
-			  console.log("-------------------------------------");
+			// ini kalo ga pake array 
+			//   console.log(`Pembeli ke-${i}`);
+			//   console.log("Jumlah Buku       : " + jumlah_buku);
+			//   console.log("Total Harga       : Rp" + hargaAwal.toLocaleString());
+			//   console.log("Diskon            : Rp" + totalDiskon.toLocaleString());
+			//   console.log("Total Pembayaran  : Rp" + totalBayar.toLocaleString());
+			//   console.log("Jenis Diskon      : " + Diskon_jenis);
+			//   console.log("-------------------------------------");
 
 			  Hasil_akhir += totalBayar
 
 			  pembelian.push({
+				i : i,
 				nama : nama,
 				jumlah_buku : jumlah_buku,
 				hargaAwal: hargaAwal,
@@ -73,25 +78,28 @@
 
 			let rata = (Hasil_akhir / Pembeli)
 
+			// buat di munculin di console
 			pembelian.forEach(function (a) {
 				console.log(
-					`nama : ${a.nama},
-				 	jumlah buku : ${a.jumlah_buku},
-				  	harga awal: ${a.hargaAwal.toLocaleString()},
-				  	total diskon: ${a.totalDiskon.toLocaleString()},
-				  	total bayar: ${a.totalBayar.toLocaleString()},
-					Diskon kecil: ${a.Diskon_kecil},
-					Diskon besar: ${a.Diskon_besar},
-					Jenis diskon: ${a.Diskon_jenis}
+				`+++ Pembeli ke-${a.i} +++
+				nama : ${a.nama},
+				jumlah buku : ${a.jumlah_buku},
+				harga awal: Rp. ${a.hargaAwal.toLocaleString()},
+				total diskon: Rp. ${a.totalDiskon.toLocaleString()},
+				total pembayaran: Rp. ${a.totalBayar.toLocaleString()},
+				Diskon kecil (5-15%): ${a.Diskon_kecil} orang,
+				Diskon besar (17-27%): ${a.Diskon_besar} orang,
+				Jenis diskon: ${a.Diskon_jenis}
 					`)
 			})
 
-			console.log ("++ HASIL AKHIR ++");
+			// hasil akhir nya
+			console.log ("+++ HASIL AKHIR/REKAPAN +++");
 			console.log ("total akhir: " + Hasil_akhir.toLocaleString());
 			console.log ("Rata-ratanya adalah: "+ rata.toLocaleString());
 			console.log ("Diskon kecil (5-15%): " + Diskon_kecil);
 			console.log ("Diskon besar (17-27%): " + Diskon_besar);
-			console.log ("++++++++++++")
+			console.log ("+++==================+++")
 
 	</script>
 
