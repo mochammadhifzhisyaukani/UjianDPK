@@ -14,7 +14,7 @@
 		let Diskon_kecil = 0;
 		let Diskon_besar = 0;
 
-		// const pembeli = [];
+		const pembelian = [];
 
 		for (let i = 1; i <= Pembeli; i++) {
 		
@@ -58,9 +58,33 @@
 			  console.log("-------------------------------------");
 
 			  Hasil_akhir += totalBayar
+
+			  pembelian.push({
+				nama : nama,
+				jumlah_buku : jumlah_buku,
+				hargaAwal: hargaAwal,
+				totalDiskon: totalDiskon,
+				totalBayar: totalBayar,
+				Diskon_jenis: Diskon_jenis,
+				Diskon_kecil: Diskon_kecil,
+				Diskon_besar: Diskon_besar
+			  })
 			}
 
 			let rata = (Hasil_akhir / Pembeli)
+
+			pembelian.forEach(function (a) {
+				console.log(
+					`nama : ${a.nama},
+				 	jumlah buku : ${a.jumlah_buku},
+				  	harga awal: ${a.hargaAwal.toLocaleString()},
+				  	total diskon: ${a.totalDiskon.toLocaleString()},
+				  	total bayar: ${a.totalBayar.toLocaleString()},
+					Diskon kecil: ${a.Diskon_kecil},
+					Diskon besar: ${a.Diskon_besar},
+					Jenis diskon: ${a.Diskon_jenis}
+					`)
+			})
 
 			console.log ("++ HASIL AKHIR ++");
 			console.log ("total akhir: " + Hasil_akhir.toLocaleString());
@@ -70,6 +94,21 @@
 			console.log ("++++++++++++")
 
 	</script>
+
+
+<!-- penjelasan tentang if else dari bob -->
+	<!-- Itu:
+
+	Tinggal di kali aja yang 100 pertama 
+
+	Terus kurangin jumlah buku sama 100
+
+	Contoh:
+	let jumlahBuku = 200 // ini jumlah bukunya
+	let pertama = harga * 100 * (diskon) // jadi 100 pertama di ambil dulu terus di kaliin sama harga dan diskon
+	let kedua = (jumlahBuku - 100) * harga * diskon // ini ambil sisa yang udah kita ambil 100 tadi dengan cara si jumlah buku nya di kurangi 100 terus di kaliin sama harga dan diskon
+
+	Let pertama kan udah otomatis 100 pertama, yaudah yang kedua tinggal dikurangin 100 -->
 
 
 	</script>
